@@ -56,5 +56,7 @@ func main() {
 		to := r.URL.Query().Get("to")
 		tempString := r.URL.Query().Get("temp")
 
+		temp, err := strconv.ParseFloat(tempString, 64)
+		if err != nil 
 	})
 }
