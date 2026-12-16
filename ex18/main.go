@@ -20,6 +20,32 @@ func convertKelvinToCelsius(kelvin float64) float64 {
 	return kelvin - 273.15
 }
 
+func convertTemperature(temp float64, from string, to string) (float64, bool) {
+	var celsius float64
+
+	switch from {
+	case "C":
+		celsius = temp
+	case "F":
+		celsius = convertFahrenheitToCelsius(temp)
+	case "K":
+		celsius = convertKelvinToCelsius(temp)
+	default:
+		return 0, false
+	}
+
+	switch to {
+	case "C":
+		return celsius, true
+	case "F":
+		return convertCelsiusToFahrenheit(celsius), true
+	case "K":
+		return convertCelsiusToKelvin(celsius), true
+	default:
+		return 0, false
+	}
+}
+
 func handleHello(w http.ResponseWriter, r *http.Request) {
 	w.Write([]byte("Hello, HTTP!\n"))
 }
