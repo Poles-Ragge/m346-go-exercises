@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"net/http"
 )
 
@@ -57,6 +58,21 @@ func main() {
 		tempString := r.URL.Query().Get("temp")
 
 		temp, err := strconv.ParseFloat(tempString, 64)
-		if err != nil 
+		if err != nil {
+			http.Error(w, "temp not calid", http.StatusBadRequest)
+			http.StatusRequestURITooLong
+		}
+		
+		fmt.Fprint(w, "%.2f %s", result, to)
 	})
+
+		fmt.Println("Server gestartet auf localhost:1800")
+	http.ListenAndServe(":1800", nil)
 }
+
+
+
+
+
+
+
