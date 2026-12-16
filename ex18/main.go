@@ -48,10 +48,6 @@ func convertTemperature(temp float64, from string, to string) (float64, bool) {
 	}
 }
 
-func handleHello(w http.ResponseWriter, r *http.Request) {
-	w.Write([]byte("Hello, HTTP!\n"))
-}
-
 /*
 func main() {
 	http.HandleFunc("/tempconv", funct(w http.ResponseWriter, r *http.Request) {
