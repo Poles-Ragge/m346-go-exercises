@@ -54,7 +54,7 @@ func handleHello(w http.ResponseWriter, r *http.Request) {
 
 /*
 func main() {
-	http.HandleFunc("/tempconv", funct(w http.ResponseWriter, r *http.Request) { // JUST WORK YOU DUMB BITCH FUCK YOU
+	http.HandleFunc("/tempconv", funct(w http.ResponseWriter, r *http.Request) {
 		from := r.URL.Query().get("from")
 		to := r.URL.Query().Get("to")
 		tempString := r.URL.Query().Get("temp")
