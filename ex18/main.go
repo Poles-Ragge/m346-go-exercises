@@ -1,6 +1,12 @@
 package main
 
-import "fmt"
+import (
+	"net/http"
+)
+
+func handleHello(w http.ResponseWriter, r *http.Request) {
+	w.Write([]byte("Hello, HTTP!\n"))
+}
 
 func convertCelsiusToFahrenheit(celsius float64) float64 {
 	return celsius*9/5 + 32
@@ -11,12 +17,6 @@ func convertFahrenheitToCelsius(fahrenheit float64) float64 {
 }
 
 func main() {
-
-	fmt.Println(convertCelsiusToFahrenheit(0))   // 32 Fahrenheit
-	fmt.Println(convertCelsiusToFahrenheit(20))  // 68 Fahhrenheit
-	fmt.Println(convertCelsiusToFahrenheit(100)) // 212 Fahrenheit
-
-	fmt.Println(convertFahrenheitToCelsius(32))  // 0 c°
-	fmt.Println(convertFahrenheitToCelsius(68))  // 20 c°
-	fmt.Println(convertFahrenheitToCelsius(212)) // 100 c°
+	http.HandleFunc("/", handleHello)
+	http.ListenAndServe("127.0.0.1:8000", nil)
 }
