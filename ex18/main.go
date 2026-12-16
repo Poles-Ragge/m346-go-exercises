@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"net/http"
+	"strconv"
 )
 
 func convertCelsiusToFahrenheit(celsius float64) float64 {
@@ -32,7 +33,7 @@ func convertTemperature(temp float64, from string, to string) (float64, bool) {
 	case "K":
 		celsius = convertKelvinToCelsius(temp)
 	default:
-		return 0, false 
+		return 0, false
 	}
 
 	switch to {
@@ -51,28 +52,48 @@ func handleHello(w http.ResponseWriter, r *http.Request) {
 	w.Write([]byte("Hello, HTTP!\n"))
 }
 
+/*
 func main() {
-	http.HandleFunc("/tempconv", funct(w *http.ResponseWriter, r *http.Request){
+	http.HandleFunc("/tempconv", funct(w http.ResponseWriter, r *http.Request) { // JUST WORK YOU DUMB BITCH
 		from := r.URL.Query().get("from")
 		to := r.URL.Query().Get("to")
 		tempString := r.URL.Query().Get("temp")
 
 		temp, err := strconv.ParseFloat(tempString, 64)
 		if err != nil {
-			http.Error(w, "temp not calid", http.StatusBadRequest)
+			http.Error(w, "temp not valid", http.StatusBadRequest)
 			http.StatusRequestURITooLong
 		}
-		
+
 		fmt.Fprint(w, "%.2f %s", result, to)
 	})
 
 		fmt.Println("Server gestartet auf localhost:1800")
 	http.ListenAndServe(":1800", nil)
 }
+*/
 
+func main() {
+	http.HandleFunc("/tempconv", func(w http.ResponseWriter, r *http.Request) {
+		from := r.URL.Query().Get("from")
+		to := r.URL.Query().Get("to")
+		tempString := r.URL.Query().Get("temp")
 
+		temp, err := strconv.ParseFloat(tempString, 64)
+		if err != nil {
+			http.Error(w, "Ungueltige Temperatur", http.StatusBadRequest)
+			return
+		}
 
+		result, valid := convertTemperature(temp, from, to)
+		if !valid {
+			http.Error(w, "Nicht unterstuetzte Einheit", http.StatusBadRequest)
+			return
+		}
 
+		fmt.Fprintf(w, "%.2f %s", result, to)
+	})
 
-
-
+	fmt.Println("Server gestartet auf localhost:1800")
+	http.ListenAndServe(":1800", nil)
+}
