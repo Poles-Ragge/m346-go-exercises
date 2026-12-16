@@ -1,6 +1,11 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"io"
+	"net/http"
+	"os"
+)
 
 func convertCelsiusToFahrenheit(celsius float64) float64 {
 	return celsius*9/5 + 32
@@ -11,13 +16,13 @@ func convertFahrenheitToCelsius(fahrenheit float64) float64 {
 }
 
 func main() {
-	// Celsius zu Fahrenheit
-	fmt.Println(convertCelsiusToFahrenheit(0))   // 32 Fahrenheit
-	fmt.Println(convertCelsiusToFahrenheit(20))  // 68 Fahhrenheit
-	fmt.Println(convertCelsiusToFahrenheit(100)) // 212 Fahrenheit
+	url := "http://127.0.0.1:8000/"
+	r, err := http.Get(url)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "GET %s: %v", url, err)
+		os.Exit(1)
+	}
+	defer r.Body.Close()
+	io.Copy(os.Stdout, r.Body)
 
-	// Fahrenheit zurück zu Celsius
-	fmt.Println(convertFahrenheitToCelsius(32))  // 0 c°
-	fmt.Println(convertFahrenheitToCelsius(68))  // 20 c°
-	fmt.Println(convertFahrenheitToCelsius(212)) // 100 c°
 }
