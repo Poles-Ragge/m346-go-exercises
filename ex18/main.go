@@ -54,7 +54,7 @@ func handleHello(w http.ResponseWriter, r *http.Request) {
 
 /*
 func main() {
-	http.HandleFunc("/tempconv", funct(w http.ResponseWriter, r *http.Request) { // JUST WORK YOU DUMB BITCH
+	http.HandleFunc("/tempconv", funct(w http.ResponseWriter, r *http.Request) { // JUST WORK YOU DUMB BITCH FUCK YOU
 		from := r.URL.Query().get("from")
 		to := r.URL.Query().Get("to")
 		tempString := r.URL.Query().Get("temp")
@@ -81,13 +81,13 @@ func main() {
 
 		temp, err := strconv.ParseFloat(tempString, 64)
 		if err != nil {
-			http.Error(w, "Ungueltige Temperatur", http.StatusBadRequest)
+			http.Error(w, "temp not valid", http.StatusBadRequest)
 			return
 		}
 
 		result, valid := convertTemperature(temp, from, to)
 		if !valid {
-			http.Error(w, "Nicht unterstuetzte Einheit", http.StatusBadRequest)
+			http.Error(w, "unit not valid", http.StatusBadRequest)
 			return
 		}
 
