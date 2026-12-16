@@ -32,7 +32,7 @@ func convertTemperature(temp float64, from string, to string) (float64, bool) {
 	case "K":
 		celsius = convertKelvinToCelsius(temp)
 	default:
-		return 0, false //FUCK YOU SYNTAX
+		return 0, false 
 	}
 
 	switch to {
