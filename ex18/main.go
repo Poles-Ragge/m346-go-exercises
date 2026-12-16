@@ -51,6 +51,10 @@ func handleHello(w http.ResponseWriter, r *http.Request) {
 }
 
 func main() {
-	http.HandleFunc("/", handleHello)
-	http.ListenAndServe("127.0.0.1:8000", nil)
+	http.HandleFunc("/tempconv", funct(w http.ResponseWriter, r *http.Request){
+		from := r.URL.Query().get("from")
+		to := r.URL.Query().Get("to")
+		tempString := r.URL.Query().Get("temp")
+		
+	})
 }
